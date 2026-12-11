@@ -1,0 +1,22 @@
+mysql:
+  host: localhost
+  port: 3306
+  database: voicemute
+  username: root
+  password: ""
+  ssl: false
+
+discord:
+  enabled: false
+  webhook-url: ""
+
+# Timezone for dates shown in /labyhist (e.g. UTC, America/New_York, Europe/Berlin).
+timezone: UTC
+
+# Set to true for online-mode servers AND BungeeCord/Velocity networks whose proxy is online-mode.
+# Set to false only if your entire network runs in cracked/offline mode.
+online-mode: true
+
+# Auto-generated HMAC secret used to hash IPs for mute evasion checks (never stored in MySQL).
+# Copy this exact value to every backend server on a BungeeCord/Velocity network.
+ip-hash-secret: ""

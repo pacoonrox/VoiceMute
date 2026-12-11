@@ -1,0 +1,37 @@
+name: LabyMutePlugin
+version: ${project.version}
+main: me.pacotaco.laby.LabyMutePlugin
+description: MySQL-backed LabyMod voice chat mute plugin with history and optional Discord webhooks.
+author: PacoTaco
+
+depend: [LabyModServerAPI]
+
+commands:
+  labymute:
+    description: Mute a player's LabyMod voice chat.
+    usage: /labymute <player> <duration|perm> <reason>
+    permission: labymute.use
+  labyunmute:
+    description: Remove a player's LabyMod voice chat mute.
+    usage: /labyunmute <player> [reason]
+    permission: labymute.use
+  labyhist:
+    description: View a player's voice chat mute history.
+    usage: /labyhist <player> [page]
+    permission: labymute.use
+  labyprune:
+    description: Delete a mute history entry from the database.
+    usage: /labyprune <player> <id>
+    permission: labymute.admin
+  labyreload:
+    description: Reload configuration and reconnect to the database.
+    usage: /labyreload
+    permission: labymute.admin
+
+permissions:
+  labymute.use:
+    description: Mute, unmute, and view mute history.
+    default: op
+  labymute.admin:
+    description: Reload the plugin and prune history entries.
+    default: op
